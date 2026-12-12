@@ -1,0 +1,14 @@
+{
+  "name": "Museum Visitor Intelligence",
+  "dataColors": [
+    "#2DD4BF",
+    "#D5AD65",
+    "#588CA5",
+    "#A78BFA",
+    "#F87171",
+    "#94A3B8"
+  ],
+  "background": "#101B2D",
+  "foreground": "#F1F5F9",
+  "tableAccent": "#2DD4BF"
+}
