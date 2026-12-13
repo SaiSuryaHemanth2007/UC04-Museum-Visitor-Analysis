@@ -1,0 +1,32 @@
+{
+  "name": "Museum",
+  "dataColors": [
+    "#147D80",
+    "#2A8C82",
+    "#D5AD65",
+    "#142B3A",
+    "#64748B",
+    "#DC6B57"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#142B3A",
+  "tableAccent": "#147D80",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI",
+      "color": "#142B3A"
+    },
+    "header": {
+      "fontFace": "Segoe UI",
+      "color": "#142B3A"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "color": "#142B3A"
+    },
+    "callout": {
+      "fontFace": "Segoe UI",
+      "color": "#142B3A"
+    }
+  }
+}

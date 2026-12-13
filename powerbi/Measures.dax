@@ -1,0 +1,33 @@
+MEASURE 'Visits'[Admissions] = COUNTROWS(Visits)
+
+MEASURE 'Visits'[Museums] = DISTINCTCOUNT(Visits[Museum])
+
+MEASURE 'Visits'[Wait records] = COUNT(Visits[Wait])
+
+MEASURE 'Visits'[Median wait] = MEDIAN(Visits[Wait])
+
+MEASURE 'Visits'[Dwell records] = COUNT(Visits[Dwell])
+
+MEASURE 'Visits'[Median dwell] = MEDIAN(Visits[Dwell])
+
+MEASURE 'Visits'[Responses] = COUNT(Visits[Rating])
+
+MEASURE 'Visits'[Average rating] = AVERAGE(Visits[Rating])
+
+MEASURE 'Visits'[Response rate] = DIVIDE([Responses], [Admissions])
+
+MEASURE 'Visits'[Pairs] = COUNTROWS(FILTER(Visits, NOT ISBLANK(Visits[Wait]) && NOT ISBLANK(Visits[Rating])))
+
+MEASURE 'Visits'[Paired wait] = CALCULATE([Median wait], KEEPFILTERS(Visits[Rating] >= 1))
+
+MEASURE 'Visits'[Sample] = IF([Pairs] > 0 && [Pairs] < 30, "Small n", BLANK())
+
+MEASURE 'Visits'[Leader] = VAR T = TOPN(1, VALUES(Visits[Museum]), [Admissions], DESC, Visits[Museum], ASC) RETURN CONCATENATEX(T, Visits[Museum] & "  ·  " & FORMAT([Admissions], "#,0"))
+
+MEASURE 'Visits'[Peak month] = VAR T = TOPN(1, VALUES(Visits[Month]), [Admissions], DESC, Visits[Month], ASC) RETURN CONCATENATEX(T, Visits[Month] & "  ·  " & FORMAT([Admissions], "#,0"))
+
+MEASURE 'Visits'[Coverage] = FORMAT([Responses], "#,0") & " ratings  ·  " & FORMAT([Response rate], "0.00%")
+
+MEASURE 'Visits'[Wait shade] = IF([Median wait] >= 18, "#FCE5DF", IF([Median wait] >= 15, "#FAF0DC", "#D9F0EA"))
+
+MEASURE 'Visits'[Heat] = VAR P = MAXX(CROSSJOIN(ALLSELECTED(Visits[Hour]),ALLSELECTED(Visits[Weekday], Visits[Day order])), [Admissions]) VAR R = DIVIDE([Admissions], P) RETURN SWITCH(TRUE(), R > 0.85, "#65B5AB", R > 0.6, "#9DD5CD", R > 0.35, "#CBE9E5", "#EDF6F5")
