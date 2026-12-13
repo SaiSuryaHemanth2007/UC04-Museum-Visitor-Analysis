@@ -1,14 +1,32 @@
 {
-  "name": "Museum Visitor Intelligence",
+  "name": "Museum",
   "dataColors": [
-    "#2DD4BF",
+    "#147D80",
+    "#2A8C82",
     "#D5AD65",
-    "#588CA5",
-    "#A78BFA",
-    "#F87171",
-    "#94A3B8"
+    "#142B3A",
+    "#64748B",
+    "#DC6B57"
   ],
-  "background": "#101B2D",
-  "foreground": "#F1F5F9",
-  "tableAccent": "#2DD4BF"
+  "background": "#FFFFFF",
+  "foreground": "#142B3A",
+  "tableAccent": "#147D80",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI",
+      "color": "#142B3A"
+    },
+    "header": {
+      "fontFace": "Segoe UI",
+      "color": "#142B3A"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "color": "#142B3A"
+    },
+    "callout": {
+      "fontFace": "Segoe UI",
+      "color": "#142B3A"
+    }
+  }
 }

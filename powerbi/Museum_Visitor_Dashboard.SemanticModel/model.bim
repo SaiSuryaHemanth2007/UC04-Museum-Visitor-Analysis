@@ -1,0 +1,233 @@
+{
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "expressions": [
+      {
+        "name": "CsvPath",
+        "kind": "m",
+        "expression": "\"C:\\Data\\UC04_Museum_Visitor_Experience_Final_600k.csv\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      }
+    ],
+    "tables": [
+      {
+        "name": "Visits",
+        "columns": [
+          {
+            "name": "Museum",
+            "sourceColumn": "Museum",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "Month",
+            "sourceColumn": "Month",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "Ticket",
+            "sourceColumn": "Ticket",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "Channel",
+            "sourceColumn": "Channel",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "Day type",
+            "sourceColumn": "Day type",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "Weekday",
+            "sourceColumn": "Weekday",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "sortByColumn": "Day order"
+          },
+          {
+            "name": "Day order",
+            "sourceColumn": "Day order",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Hour",
+            "sourceColumn": "Hour",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "Wait",
+            "sourceColumn": "Wait",
+            "dataType": "double",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "Dwell",
+            "sourceColumn": "Dwell",
+            "dataType": "double",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "Rating",
+            "sourceColumn": "Rating",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "Wait band",
+            "sourceColumn": "Wait band",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "sortByColumn": "Band order"
+          },
+          {
+            "name": "Band order",
+            "sourceColumn": "Band order",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "measures": [
+          {
+            "name": "Admissions",
+            "expression": "COUNTROWS(Visits)",
+            "displayFolder": "Volume",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Museums",
+            "expression": "DISTINCTCOUNT(Visits[Museum])",
+            "displayFolder": "Volume",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Wait records",
+            "expression": "COUNT(Visits[Wait])",
+            "displayFolder": "Volume",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Median wait",
+            "expression": "MEDIAN(Visits[Wait])",
+            "displayFolder": "Duration",
+            "formatString": "0.0\" min\""
+          },
+          {
+            "name": "Dwell records",
+            "expression": "COUNT(Visits[Dwell])",
+            "displayFolder": "Volume",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Median dwell",
+            "expression": "MEDIAN(Visits[Dwell])",
+            "displayFolder": "Duration",
+            "formatString": "0.0\" min\""
+          },
+          {
+            "name": "Responses",
+            "expression": "COUNT(Visits[Rating])",
+            "displayFolder": "Volume",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Average rating",
+            "expression": "AVERAGE(Visits[Rating])",
+            "displayFolder": "Feedback",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Response rate",
+            "expression": "DIVIDE([Responses], [Admissions])",
+            "displayFolder": "Feedback",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Pairs",
+            "expression": "COUNTROWS(FILTER(Visits, NOT ISBLANK(Visits[Wait]) && NOT ISBLANK(Visits[Rating])))",
+            "displayFolder": "Volume",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Paired wait",
+            "expression": "CALCULATE([Median wait], KEEPFILTERS(Visits[Rating] >= 1))",
+            "displayFolder": "Feedback",
+            "formatString": "0.0"
+          },
+          {
+            "name": "Sample",
+            "expression": "IF([Pairs] > 0 && [Pairs] < 30, \"Small n\", BLANK())",
+            "displayFolder": "Feedback"
+          },
+          {
+            "name": "Leader",
+            "expression": "VAR T = TOPN(1, VALUES(Visits[Museum]), [Admissions], DESC, Visits[Museum], ASC) RETURN CONCATENATEX(T, Visits[Museum] & \"  ·  \" & FORMAT([Admissions], \"#,0\"))",
+            "displayFolder": "Insights"
+          },
+          {
+            "name": "Peak month",
+            "expression": "VAR T = TOPN(1, VALUES(Visits[Month]), [Admissions], DESC, Visits[Month], ASC) RETURN CONCATENATEX(T, Visits[Month] & \"  ·  \" & FORMAT([Admissions], \"#,0\"))",
+            "displayFolder": "Insights"
+          },
+          {
+            "name": "Coverage",
+            "expression": "FORMAT([Responses], \"#,0\") & \" ratings  ·  \" & FORMAT([Response rate], \"0.00%\")",
+            "displayFolder": "Insights"
+          },
+          {
+            "name": "Wait shade",
+            "expression": "IF([Median wait] >= 18, \"#FCE5DF\", IF([Median wait] >= 15, \"#FAF0DC\", \"#D9F0EA\"))",
+            "displayFolder": "Formatting"
+          },
+          {
+            "name": "Heat",
+            "expression": "VAR P = MAXX(CROSSJOIN(ALLSELECTED(Visits[Hour]),ALLSELECTED(Visits[Weekday], Visits[Day order])), [Admissions]) VAR R = DIVIDE([Admissions], P) RETURN SWITCH(TRUE(), R > 0.85, \"#65B5AB\", R > 0.6, \"#9DD5CD\", R > 0.35, \"#CBE9E5\", \"#EDF6F5\")",
+            "displayFolder": "Formatting"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Visits",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                " Raw = Csv.Document(File.Contents(CsvPath),[Delimiter=\",\",Encoding=65001,QuoteStyle=QuoteStyle.Csv]),",
+                " Selected = Table.SelectColumns(Table.PromoteHeaders(Raw),{\"museum_name\",\"entry_date\",\"ticket_category\",\"booking_channel\",\"is_weekend\",\"weekday\",\"entry_hour\",\"wait_minutes\",\"dwell_minutes\",\"rating_1_to_5\"}),",
+                " Named = Table.RenameColumns(Selected,{{\"museum_name\",\"Museum\"},{\"entry_date\",\"Month\"},{\"ticket_category\",\"Ticket\"},{\"booking_channel\",\"Channel\"},{\"is_weekend\",\"Day type\"},{\"weekday\",\"Weekday\"},{\"entry_hour\",\"Hour\"},{\"wait_minutes\",\"Wait\"},{\"dwell_minutes\",\"Dwell\"},{\"rating_1_to_5\",\"Rating\"}}),",
+                " Typed = Table.TransformColumnTypes(Named,{{\"Month\",type date},{\"Hour\",Int64.Type},{\"Wait\",type number},{\"Dwell\",type number},{\"Rating\",Int64.Type}},\"en-US\"),",
+                " Days = Table.AddColumn(Typed,\"Day order\",each Date.DayOfWeek([Month],Day.Monday),Int64.Type),",
+                " Labels = Table.TransformColumns(Days,{{\"Month\",each Date.ToText(_,\"yyyy-MM\"),type text},{\"Day type\",each if Text.Lower(_)=\"true\" then \"Weekend\" else \"Weekday\",type text}}),",
+                " Bins = Table.AddColumn(Labels,\"Band order\",each if [Wait]=null then null else Number.RoundDown([Wait]/5),Int64.Type),",
+                " Result = Table.AddColumn(Bins,\"Wait band\",each if [Wait]=null then null else Text.From([Band order]*5)&\"–<\"&Text.From([Band order]*5+5),type text)",
+                "in Result"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
